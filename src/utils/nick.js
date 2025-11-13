@@ -6,7 +6,7 @@ import { getPreferredBase } from './nickPrefs.js';
 const LEVEL_TAG_RE = /\[POZ\. *\d+]/i;
 
 // regex na admin-tag TYLKO na początku nicku, np. [SZEF], [HEAD], ...
-const ADMIN_TAG_RE = /^\[(SZEF|HEAD|ADMIN|TECH|MOD|POM|TEST|ZIOM)]/i;
+const ADMIN_TAG_RE = /^\[(SZEF|HEAD|ADMIN|QUEEN|TECH|MOD|POM|TEST|ZIOM)]/i;
 
 // 🔝 PRIORYTET RÓL → PREFIKS
 // Kolejność = hierarchia: pierwsza pasująca rola wygrywa
@@ -15,6 +15,7 @@ const ROLE_PRIORITY = [
   { id: '1189688014293712956', tag: '[HEAD]' },  // 🛑 • Head Admin
   { id: '980004064530137098', tag: '[ADMIN]' },  // 🅰️ • Admin
   { id: '981816339998068766', tag: '[TECH]' },   // 🔧 • Technik
+  { id: '1438475524685959229', tag: '[QUEEN]' },   // 👑 • Królowa
   { id: '980003454669955095', tag: '[MOD]' },    // ✅ • Moderator
   { id: '1029498259611324488', tag: '[POM]' },   // 🔰 • Pomocnik
   { id: '1029500001673564211', tag: '[TEST]' },  // 🛡️ • Tester
