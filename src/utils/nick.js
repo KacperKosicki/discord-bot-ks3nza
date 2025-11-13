@@ -14,8 +14,8 @@ const ROLE_PRIORITY = [
   { id: '980004482580639754', tag: '[SZEF]' },   // 👑 • Szef
   { id: '1189688014293712956', tag: '[HEAD]' },  // 🛑 • Head Admin
   { id: '980004064530137098', tag: '[ADMIN]' },  // 🅰️ • Admin
-  { id: '981816339998068766', tag: '[TECH]' },   // 🔧 • Technik
   { id: '1438475524685959229', tag: '[QUEEN]' },   // 👑 • Królowa
+  { id: '981816339998068766', tag: '[TECH]' },   // 🔧 • Technik
   { id: '980003454669955095', tag: '[MOD]' },    // ✅ • Moderator
   { id: '1029498259611324488', tag: '[POM]' },   // 🔰 • Pomocnik
   { id: '1029500001673564211', tag: '[TEST]' },  // 🛡️ • Tester
