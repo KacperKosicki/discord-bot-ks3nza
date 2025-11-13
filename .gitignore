@@ -1,0 +1,9 @@
+# Ignoruj folder node_modules (zależności)
+node_modules
+
+# Ignoruj plik z tokenem i danymi prywatnymi
+.env
+
+# Ignoruj logi i pliki tymczasowe
+npm-debug.log*
+.DS_Store
