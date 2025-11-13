@@ -5,8 +5,8 @@ import { getPreferredBase } from './nickPrefs.js';
 // regex na [POZ. X]
 const LEVEL_TAG_RE = /\[POZ\. *\d+]/i;
 
-// regex na admin-tag z przodu nicku, np. [SZEF], [HEAD], [ADMIN], ...
-const ADMIN_TAG_RE = /\[(SZEF|HEAD|ADMIN|TECH|MOD|POM|TEST|ZIOM)]/i;
+// regex na admin-tag TYLKO na początku nicku, np. [SZEF], [HEAD], ...
+const ADMIN_TAG_RE = /^\[(SZEF|HEAD|ADMIN|TECH|MOD|POM|TEST|ZIOM)]/i;
 
 // 🔝 PRIORYTET RÓL → PREFIKS
 // Kolejność = hierarchia: pierwsza pasująca rola wygrywa
@@ -60,10 +60,25 @@ function extractBaseFromCurrent(member) {
   return base;
 }
 
+// 🔁 NOWA KOLEJNOŚĆ: [TAG] NAZWA [POZ. X]
 function buildNickFromParts({ adminTag, level, base }) {
   const levelTag = `[POZ. ${level}]`;
-  let nick = adminTag ? `${adminTag} ${levelTag} ${base}` : `${levelTag} ${base}`;
+  let nick;
+
+  if (adminTag) {
+    // [SZEF] Kacper [POZ. 6]
+    nick = `${adminTag} ${base} ${levelTag}`;
+  } else {
+    // Kacper [POZ. 6]
+    nick = `${base} ${levelTag}`;
+  }
+
+  // normalizacja spacji
+  nick = nick.trim().replace(/\s+/g, ' ');
+
+  // limit 32 znaków Discorda
   if (nick.length > 32) nick = nick.slice(0, 32);
+
   return nick;
 }
 
